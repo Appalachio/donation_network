@@ -7,6 +7,7 @@ defmodule DonationNetwork.Organizations do
   alias DonationNetwork.Repo
 
   alias DonationNetwork.Organizations.Charity
+  import DonationNetwork.Needs
   alias DonationNetwork.Accounts.Scope
 
   @doc """
@@ -63,11 +64,15 @@ defmodule DonationNetwork.Organizations do
 
   """
   def get_charity!(nil, id) do
-    Repo.get_by!(Charity, id: id)
+    Charity
+    |> Repo.get_by!(id: id)
+    |> Repo.preload(:categories)
   end
 
   def get_charity!(%Scope{} = _scope, id) do
-    Repo.get_by!(Charity, id: id)
+    Charity
+    |> Repo.get_by!(id: id)
+    |> Repo.preload(:categories)
   end
 
   @doc """
@@ -84,8 +89,7 @@ defmodule DonationNetwork.Organizations do
   """
   def create_charity(%Scope{} = scope, attrs) do
     with {:ok, charity = %Charity{}} <-
-           %Charity{}
-           |> Charity.changeset(attrs, scope)
+           change_charity(scope, %Charity{}, attrs)
            |> Repo.insert() do
       broadcast_charity(scope, {:created, charity})
       {:ok, charity}
@@ -108,8 +112,7 @@ defmodule DonationNetwork.Organizations do
     true = charity.user_id == scope.user.id
 
     with {:ok, charity = %Charity{}} <-
-           charity
-           |> Charity.changeset(attrs, scope)
+           change_charity(scope, charity, attrs)
            |> Repo.update() do
       broadcast_charity(scope, {:updated, charity})
       {:ok, charity}
@@ -148,8 +151,11 @@ defmodule DonationNetwork.Organizations do
 
   """
   def change_charity(%Scope{} = scope, %Charity{} = charity, attrs \\ %{}) do
-    true = charity.user_id == scope.user.id
+    categories = list_categories_by_id(attrs["category_ids"])
 
-    Charity.changeset(charity, attrs, scope)
+    charity
+    |> Repo.preload(:categories)
+    |> Charity.changeset(attrs, scope)
+    |> Ecto.Changeset.put_assoc(:categories, categories)
   end
 end

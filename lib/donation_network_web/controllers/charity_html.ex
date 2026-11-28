@@ -1,6 +1,8 @@
 defmodule DonationNetworkWeb.CharityHTML do
   use DonationNetworkWeb, :html
 
+  import DonationNetworkWeb.CategoryHTML
+
   embed_templates "charity_html/*"
 
   @doc """
