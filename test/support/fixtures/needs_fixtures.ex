@@ -20,4 +20,23 @@ defmodule DonationNetwork.NeedsFixtures do
     {:ok, donation} = DonationNetwork.Needs.create_donation(scope, attrs)
     donation
   end
+
+  @doc """
+  Generate a unique category name.
+  """
+  def unique_category_name, do: "some name#{System.unique_integer([:positive])}"
+
+  @doc """
+  Generate a category.
+  """
+  def category_fixture(scope, attrs \\ %{}) do
+    attrs =
+      Enum.into(attrs, %{
+        description: "some description",
+        name: unique_category_name()
+      })
+
+    {:ok, category} = DonationNetwork.Needs.create_category(scope, attrs)
+    category
+  end
 end

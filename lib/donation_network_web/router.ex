@@ -22,6 +22,7 @@ defmodule DonationNetworkWeb.Router do
     pipe_through [:browser, :require_authenticated_user]
 
     resources "/donations", DonationController, except: [:show, :index]
+    resources "/categories", CategoryController, except: [:show, :index]
   end
 
   # Routes that do not require user authentication
@@ -30,6 +31,7 @@ defmodule DonationNetworkWeb.Router do
 
     get "/", DonationController, :index
     resources "/donations", DonationController, only: [:show, :index]
+    resources "/categories", CategoryController, only: [:show, :index]
   end
 
   # Other scopes may use custom stacks.
