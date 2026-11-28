@@ -23,6 +23,7 @@ defmodule DonationNetworkWeb.Router do
 
     resources "/donations", DonationController, except: [:show, :index]
     resources "/categories", CategoryController, except: [:show, :index]
+    resources "/charities", CharityController, except: [:show, :index]
   end
 
   # Routes that do not require user authentication
@@ -32,6 +33,7 @@ defmodule DonationNetworkWeb.Router do
     get "/", DonationController, :index
     resources "/donations", DonationController, only: [:show, :index]
     resources "/categories", CategoryController, only: [:show, :index]
+    resources "/charities", CharityController, only: [:show, :index]
   end
 
   # Other scopes may use custom stacks.

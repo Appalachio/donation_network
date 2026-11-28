@@ -1,0 +1,12 @@
+<Layouts.app flash={@flash} current_scope={@current_scope}>
+  <.header>
+    Edit Charity {@charity.id}
+    <:subtitle>Use this form to manage charity records in your database.</:subtitle>
+  </.header>
+
+  <.charity_form
+    changeset={@changeset}
+    action={~p"/charities/#{@charity}"}
+    return_to={~p"/charities"}
+  />
+</Layouts.app>
