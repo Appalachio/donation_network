@@ -17,10 +17,19 @@ defmodule DonationNetworkWeb.Router do
     plug :accepts, ["json"]
   end
 
+  # Routes that require user authentication
+  scope "/", DonationNetworkWeb do
+    pipe_through [:browser, :require_authenticated_user]
+
+    resources "/donations", DonationController, except: [:show, :index]
+  end
+
+  # Routes that do not require user authentication
   scope "/", DonationNetworkWeb do
     pipe_through :browser
 
-    get "/", PageController, :home
+    get "/", DonationController, :index
+    resources "/donations", DonationController, only: [:show, :index]
   end
 
   # Other scopes may use custom stacks.

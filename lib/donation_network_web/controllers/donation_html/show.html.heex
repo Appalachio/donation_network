@@ -1,0 +1,22 @@
+<Layouts.app flash={@flash} current_scope={@current_scope}>
+  <.header>
+    Donation {@donation.id}
+    <:subtitle>This is a donation record from your database.</:subtitle>
+    <:actions>
+      <.button navigate={~p"/donations"}>
+        <.icon name="hero-arrow-left" />
+      </.button>
+      <.button variant="primary" navigate={~p"/donations/#{@donation}/edit?return_to=show"}>
+        <.icon name="hero-pencil-square" /> Edit donation
+      </.button>
+    </:actions>
+  </.header>
+
+  <.list>
+    <:item title="Name">{@donation.name}</:item>
+    <:item title="Description">{@donation.description}</:item>
+    <:item title="Quantity">{@donation.quantity}</:item>
+    <:item title="Stale at">{@donation.stale_at}</:item>
+    <:item title="Claimed at">{@donation.claimed_at}</:item>
+  </.list>
+</Layouts.app>

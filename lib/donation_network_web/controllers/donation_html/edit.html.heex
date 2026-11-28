@@ -1,0 +1,12 @@
+<Layouts.app flash={@flash} current_scope={@current_scope}>
+  <.header>
+    Edit Donation {@donation.id}
+    <:subtitle>Use this form to manage donation records in your database.</:subtitle>
+  </.header>
+
+  <.donation_form
+    changeset={@changeset}
+    action={~p"/donations/#{@donation}"}
+    return_to={~p"/donations"}
+  />
+</Layouts.app>

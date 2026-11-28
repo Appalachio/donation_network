@@ -1,0 +1,29 @@
+<Layouts.app flash={@flash} current_scope={@current_scope}>
+  <.header>
+    Listing Donations
+    <:actions>
+      <.button href={~p"/donations/new"}>
+        <.icon name="hero-plus" /> New Donation
+      </.button>
+    </:actions>
+  </.header>
+
+  <.table id="donations" rows={@donations} row_click={&JS.navigate(~p"/donations/#{&1}")}>
+    <:col :let={donation} label="Name">{donation.name}</:col>
+    <:col :let={donation} label="Description">{donation.description}</:col>
+    <:col :let={donation} label="Quantity">{donation.quantity}</:col>
+    <:col :let={donation} label="Stale at">{donation.stale_at}</:col>
+    <:col :let={donation} label="Claimed at">{donation.claimed_at}</:col>
+    <:action :let={donation}>
+      <div class="sr-only">
+        <.link navigate={~p"/donations/#{donation}"}>Show</.link>
+      </div>
+      <.link navigate={~p"/donations/#{donation}/edit"}>Edit</.link>
+    </:action>
+    <:action :let={donation}>
+      <.link href={~p"/donations/#{donation}"} method="delete" data-confirm="Are you sure?">
+        Delete
+      </.link>
+    </:action>
+  </.table>
+</Layouts.app>
