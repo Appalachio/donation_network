@@ -2,6 +2,7 @@
   <.input field={f[:name]} type="textarea" label="Name" />
   <.input field={f[:description]} type="textarea" label="Description" />
   <.input field={f[:quantity]} type="number" label="Quantity" />
+  <.input field={f[:category_ids]} type="select" multiple options={category_opts(@changeset)} />
   <footer>
     <.button variant="primary">Save Donation</.button>
     <.button :if={@return_to} href={@return_to}>Cancel</.button>

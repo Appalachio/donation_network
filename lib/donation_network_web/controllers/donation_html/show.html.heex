@@ -16,6 +16,11 @@
     <:item title="Name">{@donation.name}</:item>
     <:item title="Description">{@donation.description}</:item>
     <:item title="Quantity">{@donation.quantity}</:item>
+    <:item title="Categories">
+      <ul>
+        <li :for={cat <- @donation.categories}>{cat.name}</li>
+      </ul>
+    </:item>
     <:item title="Stale at">{@donation.stale_at}</:item>
     <:item title="Claimed at">{@donation.claimed_at}</:item>
   </.list>

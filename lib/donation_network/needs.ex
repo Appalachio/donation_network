@@ -63,11 +63,15 @@ defmodule DonationNetwork.Needs do
 
   """
   def get_donation!(nil, id) do
-    Repo.get_by!(Donation, id: id)
+    Donation
+    |> Repo.get_by!(id: id)
+    |> Repo.preload(:categories)
   end
 
   def get_donation!(%Scope{} = _scope, id) do
-    Repo.get_by!(Donation, id: id)
+    Donation
+    |> Repo.get_by!(id: id)
+    |> Repo.preload(:categories)
   end
 
   @doc """
@@ -84,8 +88,7 @@ defmodule DonationNetwork.Needs do
   """
   def create_donation(%Scope{} = scope, attrs) do
     with {:ok, donation = %Donation{}} <-
-           %Donation{}
-           |> Donation.changeset(attrs, scope)
+           change_donation(scope, %Donation{}, attrs)
            |> Repo.insert() do
       broadcast_donation(scope, {:created, donation})
       {:ok, donation}
@@ -108,8 +111,7 @@ defmodule DonationNetwork.Needs do
     true = donation.user_id == scope.user.id
 
     with {:ok, donation = %Donation{}} <-
-           donation
-           |> Donation.changeset(attrs, scope)
+           change_donation(scope, donation, attrs)
            |> Repo.update() do
       broadcast_donation(scope, {:updated, donation})
       {:ok, donation}
@@ -148,9 +150,12 @@ defmodule DonationNetwork.Needs do
 
   """
   def change_donation(%Scope{} = scope, %Donation{} = donation, attrs \\ %{}) do
-    true = donation.user_id == scope.user.id
+    categories = list_categories_by_id(attrs["category_ids"])
 
-    Donation.changeset(donation, attrs, scope)
+    donation
+    |> Repo.preload(:categories)
+    |> Donation.changeset(attrs, scope)
+    |> Ecto.Changeset.put_assoc(:categories, categories)
   end
 
   alias DonationNetwork.Needs.Category
@@ -193,6 +198,12 @@ defmodule DonationNetwork.Needs do
 
   def list_categories(%Scope{} = _scope) do
     Repo.all(Category)
+  end
+
+  def list_categories_by_id(nil), do: []
+
+  def list_categories_by_id(category_ids) do
+    Repo.all(from c in Category, where: c.id in ^category_ids)
   end
 
   @doc """

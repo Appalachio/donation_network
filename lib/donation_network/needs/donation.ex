@@ -2,6 +2,8 @@ defmodule DonationNetwork.Needs.Donation do
   use Ecto.Schema
   import Ecto.Changeset
 
+  alias DonationNetwork.Needs.Category
+
   @primary_key {:id, :binary_id, autogenerate: true}
   @foreign_key_type :binary_id
   schema "donations" do
@@ -10,6 +12,7 @@ defmodule DonationNetwork.Needs.Donation do
     field :quantity, :integer, default: 1
 
     field :user_id, :binary_id
+    many_to_many :categories, Category, join_through: "donation_categories", on_replace: :delete
 
     field :stale_at, :utc_datetime
     field :claimed_at, :utc_datetime
