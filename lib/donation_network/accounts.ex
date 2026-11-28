@@ -8,6 +8,8 @@ defmodule DonationNetwork.Accounts do
 
   alias DonationNetwork.Accounts.{User, UserToken, UserNotifier}
 
+  alias DonationNetwork.Accounts.Scope
+
   ## Database getters
 
   @doc """
@@ -293,5 +295,28 @@ defmodule DonationNetwork.Accounts do
         {:ok, {user, tokens_to_expire}}
       end
     end)
+  end
+
+  @doc """
+  Returns the list of users.
+
+  ## Examples
+
+      iex> user_users(scope)
+      [%User{}, ...]
+
+  """
+  def list_users(nil) do
+    Repo.all(User)
+  end
+
+  def list_users(%Scope{} = _scope) do
+    Repo.all(User)
+  end
+
+  def list_users_by_id(nil), do: []
+
+  def list_users_by_id(user_ids) do
+    Repo.all(from u in User, where: u.id in ^user_ids)
   end
 end

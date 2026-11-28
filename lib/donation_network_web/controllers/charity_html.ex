@@ -16,4 +16,15 @@ defmodule DonationNetworkWeb.CharityHTML do
   attr :return_to, :string, default: nil
 
   def charity_form(assigns)
+
+  def user_opts(changeset) do
+    existing_user_ids =
+      changeset
+      |> Ecto.Changeset.get_change(:users, [])
+      |> Enum.map(& &1.data.id)
+
+    for u <- DonationNetwork.Accounts.list_users(nil) do
+      [key: u.email, value: u.id, selected: u.id in existing_user_ids]
+    end
+  end
 end

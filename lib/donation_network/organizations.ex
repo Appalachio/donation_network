@@ -8,6 +8,7 @@ defmodule DonationNetwork.Organizations do
 
   alias DonationNetwork.Organizations.Charity
   import DonationNetwork.Needs
+  import DonationNetwork.Accounts
   alias DonationNetwork.Accounts.Scope
 
   @doc """
@@ -66,13 +67,13 @@ defmodule DonationNetwork.Organizations do
   def get_charity!(nil, id) do
     Charity
     |> Repo.get_by!(id: id)
-    |> Repo.preload(:categories)
+    |> Repo.preload([:categories, :users])
   end
 
   def get_charity!(%Scope{} = _scope, id) do
     Charity
     |> Repo.get_by!(id: id)
-    |> Repo.preload(:categories)
+    |> Repo.preload([:categories, :users])
   end
 
   @doc """
@@ -152,10 +153,12 @@ defmodule DonationNetwork.Organizations do
   """
   def change_charity(%Scope{} = scope, %Charity{} = charity, attrs \\ %{}) do
     categories = list_categories_by_id(attrs["category_ids"])
+    users = list_users_by_id(attrs["user_ids"])
 
     charity
-    |> Repo.preload(:categories)
+    |> Repo.preload([:categories, :users])
     |> Charity.changeset(attrs, scope)
     |> Ecto.Changeset.put_assoc(:categories, categories)
+    |> Ecto.Changeset.put_assoc(:users, users)
   end
 end

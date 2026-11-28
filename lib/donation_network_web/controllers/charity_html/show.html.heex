@@ -20,5 +20,10 @@
         <li :for={cat <- @charity.categories}>{cat.name}</li>
       </ul>
     </:item>
+    <:item title="Users">
+      <ul>
+        <li :for={user <- @charity.users}>{user.email}</li>
+      </ul>
+    </:item>
   </.list>
 </Layouts.app>

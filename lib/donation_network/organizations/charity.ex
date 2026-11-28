@@ -3,6 +3,7 @@ defmodule DonationNetwork.Organizations.Charity do
   import Ecto.Changeset
 
   alias DonationNetwork.Needs.Category
+  alias DonationNetwork.Accounts.User
 
   @primary_key {:id, :binary_id, autogenerate: true}
   @foreign_key_type :binary_id
@@ -13,6 +14,7 @@ defmodule DonationNetwork.Organizations.Charity do
 
     field :user_id, :binary_id
     many_to_many :categories, Category, join_through: "charity_categories", on_replace: :delete
+    many_to_many :users, User, join_through: "charity_users", on_replace: :delete
 
     timestamps(type: :utc_datetime)
   end

@@ -3,6 +3,7 @@
   <.input field={f[:description]} type="textarea" label="Description" />
   <.input field={f[:contact_email]} type="textarea" label="Contact email" />
   <.input field={f[:category_ids]} type="select" multiple options={category_opts(@changeset)} />
+  <.input field={f[:user_ids]} type="select" multiple options={user_opts(@changeset)} />
   <footer>
     <.button variant="primary">Save Charity</.button>
     <.button :if={@return_to} href={@return_to}>Cancel</.button>
