@@ -20,6 +20,10 @@ config :donation_network, DonationNetworkWeb.Endpoint,
     ]
   ]
 
+config :donation_network, DonationNetwork.Mailer,
+  adapter: Swoosh.Adapters.Postmark,
+  api_key: System.get_env("POSTMARK_API_KEY") || raise("POSTMARK_API_KEY env variable not set!")
+
 # Configure Swoosh API Client
 config :swoosh, api_client: Swoosh.ApiClient.Req
 

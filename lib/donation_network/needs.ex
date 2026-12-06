@@ -91,8 +91,21 @@ defmodule DonationNetwork.Needs do
            change_donation(scope, %Donation{}, attrs)
            |> Repo.insert() do
       broadcast_donation(scope, {:created, donation})
+      notify_charities_of_new_donation(donation)
       {:ok, donation}
     end
+  end
+
+  # TODO Change category to be a plural associations not singular.
+  defp notify_charities_of_new_donation(%Donation{} = donation) do
+    DonationNetwork.Organizations.get_charities_by_need(donation.categories)
+    |> Enum.each(fn charity ->
+      DonationNetwork.Notifications.send_new_need_email(
+        charity,
+        donation,
+        hd(donation.categories)
+      )
+    end)
   end
 
   @doc """

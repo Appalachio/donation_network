@@ -76,6 +76,18 @@ defmodule DonationNetwork.Organizations do
     |> Repo.preload([:categories, :users])
   end
 
+  def get_charities_by_need(needs) do
+    category_ids = Enum.map(needs, & &1.id)
+
+    from(c in Charity,
+      join: category in assoc(c, :categories),
+      where: category.id in ^category_ids,
+      distinct: true
+    )
+    |> Repo.all()
+    |> Repo.preload(:categories)
+  end
+
   @doc """
   Creates a charity.
 

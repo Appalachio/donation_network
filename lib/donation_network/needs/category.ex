@@ -21,4 +21,8 @@ defmodule DonationNetwork.Needs.Category do
     |> unique_constraint(:name)
     |> put_change(:user_id, user_scope.user.id)
   end
+
+  defimpl String.Chars, for: DonationNetwork.Needs.Category do
+    def to_string(category), do: category.name
+  end
 end
